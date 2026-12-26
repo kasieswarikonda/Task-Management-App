@@ -1,4 +1,4 @@
 
-const API_URL = 'http://127.0.0.1:8000'
+const API_URL = 'https://task-management-api-6hdw.onrender.com';
 
-export default API_URL
+export default API_URL;
