@@ -5,15 +5,22 @@ from sqlalchemy.orm import sessionmaker, declarative_base
 
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./tasks.db")
 
-# Render PostgreSQL URLs may start with postgres://
+# Convert Render PostgreSQL URL to use psycopg2
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace(
         "postgres://",
-        "postgresql://",
+        "postgresql+psycopg2://",
         1
     )
 
-# SQLite needs a special connection argument
+elif DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgresql://",
+        "postgresql+psycopg2://",
+        1
+    )
+
+# Create database engine
 if DATABASE_URL.startswith("sqlite"):
     engine = create_engine(
         DATABASE_URL,
@@ -22,6 +29,7 @@ if DATABASE_URL.startswith("sqlite"):
 else:
     engine = create_engine(DATABASE_URL)
 
+# Create database session
 SessionLocal = sessionmaker(
     autocommit=False,
     autoflush=False,
@@ -31,6 +39,7 @@ SessionLocal = sessionmaker(
 Base = declarative_base()
 
 
+# Database dependency
 def get_db():
     db = SessionLocal()
     try:
