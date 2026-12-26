@@ -1,12 +1,4 @@
-import os
-from dotenv import load_dotenv
 
-load_dotenv()
-
-SECRET_KEY = os.getenv("SECRET_KEY")
-
-if not SECRET_KEY:
-    raise ValueError("SECRET_KEY is missing. Check your .env file.")
 import { useState } from 'react'
 import axios from 'axios'
 import API_URL from './api'
@@ -49,7 +41,6 @@ function Register({ onRegister }) {
   return (
     <div className="login-container">
       <form className="login-form" onSubmit={handleRegister}>
-
         <h1>Task Manager</h1>
         <h2>Create Account</h2>
 
@@ -87,9 +78,7 @@ function Register({ onRegister }) {
           </button>
         </div>
 
-        {error && (
-          <p className="login-error">{error}</p>
-        )}
+        {error && <p className="login-error">{error}</p>}
 
         {message && (
           <p style={{ color: 'green' }}>{message}</p>
@@ -98,8 +87,7 @@ function Register({ onRegister }) {
         <button type="submit">Register</button>
 
         <p>
-          Already have an account?
-          {' '}
+          Already have an account?{' '}
           <span
             onClick={() => onRegister(null)}
             style={{ color: '#4f46e5', cursor: 'pointer' }}
@@ -107,10 +95,9 @@ function Register({ onRegister }) {
             Login
           </span>
         </p>
-
       </form>
     </div>
-  ) 
+  )
 }
 
 export default Register
